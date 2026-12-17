@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+if [ "${0##*/}" = post-merge ] || [ "$1" = rebase ]; then
+  python3 scripts/install-skills.py || { echo 'Skills refresh failed. Check the checkout and retry manually.' >&2; exit 1; }
+fi

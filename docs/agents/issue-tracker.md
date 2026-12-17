@@ -1,30 +1,15 @@
-# Issue tracker: Local Markdown
+# 本地 Markdown 工单
 
-Issues and specs for this repo live as markdown files in `.scratch/`.
+发布和查询都在 `.scratch/` 内完成。按路径或标题引用工单，评论追加在 `## Comments`。每张票单独保存，从 01 起编号。
 
-## Conventions
+## 实施
 
-- One feature per directory: `.scratch/<feature-slug>/`
-- The spec is `.scratch/<feature-slug>/spec.md`
-- Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
-- Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
-- Comments and conversation history append to the bottom of the file under a `## Comments` heading
-
-## When a skill says "publish to the issue tracker"
-
-Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
-
-## When a skill says "fetch the relevant ticket"
-
-Read the file at the referenced path. The user will normally pass the path or the issue number directly.
+- 规格写入 `<slug>/spec.md`，实施票写入 `<slug>/issues/NN-title.md`。每票链接故事，列出验收条件与依赖。
+- 分诊用 [状态映射](triage-labels.md)。仅认领依赖已解决的 `ready-for-agent` 票。认领时写入 `Status: claimed` 和负责人，验收后附证据并改为 `Status: resolved`。
 
 ## Wayfinding operations
 
-Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.
-
-- **Map**: `.scratch/<effort>/map.md` (the Notes / Decisions-so-far / Fog body).
-- **Child ticket**: `.scratch/<effort>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. A `Type:` line records the ticket type (`research`/`prototype`/`grilling`/`task`); a `Status:` line records `claimed`/`resolved`.
-- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
-- **Frontier**: scan `.scratch/<effort>/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
-- **Claim**: set `Status: claimed` and save before any work.
-- **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then add a context pointer (gist + link) under the `## Decisions so far` heading in `map.md`.
+- 地图写入 `<slug>-decisions/map.md`，含 Destination、Notes、Decisions so far 和 Fog。决策票放在地图同级的 `issues/NN-title.md`。
+- 每票写出问题，标明 `Type:`（research、prototype、grilling 或 task）、`Status: open` 和 `Blocked by:`（逗号分隔的前置票号，无依赖时留空）。
+- 按编号选第一张依赖均已 resolved 的 open 票。先保存 `Status: claimed` 和负责人，再开始工作。
+- 在 `## Answer` 下记录答案及来源，改为 `Status: resolved`。在地图的 `## Decisions so far` 下添加一句摘要和以票名为文字的链接。
