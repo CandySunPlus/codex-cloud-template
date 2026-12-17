@@ -32,4 +32,4 @@ git config --local core.hooksPath .githooks
 ## 开始或继续
 
 - 新建任务时发送「主 R 模式。目标是【项目目标】。请委派子代理执行 Wayfinder → to-spec → to-tickets → implement-spec，同步关键问答，完成审查与验收。」
-- 续做时发送「继续主 R 项目【slug】」。确保当前分支或交接包包含上次的代码与恢复记录。
+- 续做时发送「继续主 R 项目【跟踪 Issue 链接、工单标识或本地恢复记录路径】」。使用 GitHub Issues 时，提供记录项目进度的 Issue 链接。使用本地 Markdown 时，将恢复记录和代码一起交接。
