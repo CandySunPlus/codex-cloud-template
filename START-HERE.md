@@ -25,6 +25,10 @@ git config --local core.hooksPath .githooks
 
 合并或快进后执行 post-merge，变基重写提交后执行 post-rewrite。钩子失败不会撤销拉取。没有新提交时 Git 可能跳过钩子，需要强制检查时直接运行安装命令。用 `git config --local --unset core.hooksPath` 撤销上述设置。
 
+## 首次使用工程技能
+
+环境脚本负责安装。首次启动主 R 模式时，主 R 会在派工前亲自执行 `setup-matt-pocock-skills`，与你确认项目约定并展示草稿。模板提供本地 Markdown 工单、标准分诊标签和单领域布局作为起点。将确认后的仓库指令和 `docs/agents/` 一起保存在后续会话使用的分支或交接包中。配置完整时，后续会话和子代理直接复用。
+
 ## 开始或继续
 
 - 新建任务时发送「主 R 模式。目标是【项目目标】。请委派子代理执行 Wayfinder → to-spec → to-tickets → implement-spec，同步关键问答，完成审查与验收。」
