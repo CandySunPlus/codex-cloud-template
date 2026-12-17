@@ -22,4 +22,22 @@
 
 ## 来源与范围
 
-主 R 工作流程为本次项目协作经验整理。随包的 39 个技能来自 https://github.com/mattpocock/skills ，版本 61703f8f71d668e40369940cc95e0d758d02e67b，许可见 third-party/matt-skills-LICENSE.txt。附带脚本仅供审阅，解压不会执行。该模板不含任何过去项目源码，也不更改用户账号设置。文档见 https://developers.openai.com/codex/guides/agents-md/ 与 https://developers.openai.com/codex/skills/ 。
+主 R 工作流程为本次项目协作经验整理。随包技能来自 [Matt Pocock Skills](https://github.com/mattpocock/skills)，具体提交见 [skills-lock.json](skills-lock.json)，许可见 third-party/matt-skills-LICENSE.txt。附带脚本仅供审阅，解压不会执行。该模板不含任何过去项目源码，也不更改用户账号设置。文档见 https://developers.openai.com/codex/guides/agents-md/ 与 https://developers.openai.com/codex/skills/ 。
+
+## 模板与项目
+
+[从模板创建新仓库](https://github.com/CandySunPlus/codex-cloud-template/generate)，再在 Codex Cloud 选择新仓库和分支。首次开发时用实际项目信息填写根 README。工作流见 [主 R 调度指南](docs/lead-workflow.md)，交接见 [进度记录](docs/status-template.md)。
+
+## 更新 Matt Skills
+
+模板和由它生成的新仓库各自运行 GitHub Actions 的 **Refresh Matt Skills**。每天 UTC 02:23 检查上游默认分支，也可在 Actions 页面选择默认分支并点 Run workflow。需要启用 Actions。公开仓库连续 60 天没有活动时 GitHub 可能停用定时任务。
+
+发现技能变化后，工作流会推送到独立的 matt-skills/提交号 分支并尝试创建 PR。若 GitHub 限制 Actions 创建 PR，打开运行摘要里的比较链接自行创建。审阅新增指令、脚本及锁文件后合并才会生效。多个待处理版本只需审阅最新分支，旧 PR 可关闭。模板更新不会回填已有项目。
+
+本地也可在干净的项目根目录运行以下命令，需要 Python 3.10+、Git 和网络。脚本只复制文件，不执行上游脚本。遇到本地定制、同名冲突、删除或许可变更会停止，需人工核对。请把自己的技能放在独立目录名下。
+
+```sh
+python3 docs/refresh-skills.py
+python3 docs/check-kit.py
+git status --short
+```
